@@ -1,13 +1,14 @@
-name: Release
+name: Build and Release
 
 on:
+  pull_request:
   push:
     tags:
       - 'v[0-9]+.[0-9]+.[0-9]+'
 
 jobs:
   build:
-    if: github.event.created
+    if: github.event_name == 'pull_request' || github.event.created
     runs-on: ${{ matrix.runner }}
     permissions:
       contents: read
@@ -52,12 +53,13 @@ jobs:
       - name: Upload packages
         uses: actions/upload-artifact@v7
         with:
-          name: release-${{ matrix.platform }}
+          name: packages-${{ matrix.platform }}
           path: ${{ matrix.files }}
           if-no-files-found: error
           overwrite: true
 
   release:
+    if: github.event_name == 'push' && github.ref_type == 'tag' && github.event.created
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -67,7 +69,7 @@ jobs:
       - name: Download packages
         uses: actions/download-artifact@v8
         with:
-          pattern: release-*
+          pattern: packages-*
           path: artifacts
           merge-multiple: true
 
