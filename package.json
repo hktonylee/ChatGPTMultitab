@@ -2,6 +2,7 @@
   "name": "chatgpt-multitab",
   "productName": "ChatGPT Multitab",
   "version": "1.0.0",
+  "homepage": "https://github.com/hktonylee/ChatGPTMultitab",
   "private": true,
   "main": "electron/main.js",
   "scripts": {
@@ -42,6 +43,9 @@
         "NSMicrophoneUsageDescription": "ChatGPT Multitab needs microphone access for ChatGPT voice input."
       },
       "category": "public.app-category.productivity"
+    },
+    "linux": {
+      "maintainer": "Tony Lee <587925+hktonylee@users.noreply.github.com>"
     },
     "nsis": {
       "artifactName": "${productName} Setup.${ext}",
