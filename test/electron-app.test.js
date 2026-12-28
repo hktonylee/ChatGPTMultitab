@@ -202,6 +202,17 @@ test("electron app uses the inverted PNG logo", () => {
   assert.equal(packageJson.build.files.includes("favicon-inverted.png"), true);
 });
 
+test("macOS package uses a dedicated 1024 px app icon", () => {
+  const packageJson = JSON.parse(readRepoFile("package.json"));
+  const iconPath = packageJson.build.mac.icon;
+  const icon = fs.readFileSync(path.join(repoRoot, iconPath));
+
+  assert.notEqual(iconPath, packageJson.build.icon);
+  assert.equal(icon.subarray(12, 16).toString("ascii"), "IHDR");
+  assert.equal(icon.readUInt32BE(16), 1024);
+  assert.equal(icon.readUInt32BE(20), 1024);
+});
+
 test("macOS package declares why the app needs microphone access", () => {
   const packageJson = JSON.parse(readRepoFile("package.json"));
   const microphoneUsageDescription = packageJson.build.mac.extendInfo?.NSMicrophoneUsageDescription;
